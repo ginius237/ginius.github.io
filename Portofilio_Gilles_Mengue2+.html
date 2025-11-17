@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio – Réseaux & Cybersécurité</title>
+
+    <!-- STYLE CSS -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: #0a0f1f;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* --- MATRIX BACKGROUND --- */
+        #matrix {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: black;
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            z-index: 10;
+        }
+
+        nav {
+            width: 90%;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        nav a {
+            color: #00eaff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #48ff8a;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .accent {
+            color: #00eaff;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            text-shadow: 0 0 15px #00eaff;
+        }
+
+        .subtitle {
+            margin: 20px 0;
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #00eaff;
+            color: black;
+            border-radius: 5px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #48ff8a;
+        }
+
+        /* --- SECTION DESIGN --- */
+        .section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            width: 80%;
+            margin: 20px auto;
+            padding: 40px;
+        }
+
+        /* --- COMPÉTENCES --- */
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .skill {
+            padding: 20px;
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid #00eaff;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #00eaff;
+        }
+
+        /* --- PROJETS --- */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #00eaff;
+            border-radius: 12px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 25px #00eaff;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CANVAS POUR L’EFFET MATRIX -->
+    <canvas id="matrix"></canvas>
+
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="logo">CYBER<span class="accent">PORTFOLIO</span></div>
+            <ul>
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#projets">Projets</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ACCUEIL -->
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <h1>Étudiant en <span class="accent">Réseaux & Sécurité</span></h1>
+            <p class="subtitle">Passionné par la cybersécurité, les infrastructures critiques et l’analyse des vulnérabilités.</p>
+            <a href="#projets" class="btn">Explorer mes projets</a>
+        </div>
+    </section>
+
+    <!-- À PROPOS -->
+    <section id="apropos" class="section glass">
+        <h2>À propos</h2>
+        <p>
+            Je suis un étudiant spécialisé en Réseaux & Sécurité Informatique.  
+            Mon objectif est de protéger les systèmes, administrer des infrastructures 
+            et comprendre en profondeur les risques liés aux cybermenaces.
+        </p>
+    </section>
+
+    <!-- COMPÉTENCES -->
+    <section id="competences" class="section">
+        <h2>Compétences</h2>
+        <div class="skills">
+            <div class="skill">Sécurité Réseau</div>
+            <div class="skill">Linux / Hardening</div>
+            <div class="skill">Cisco Routing & Switching</div>
+            <div class="skill">Pentesting (Nmap, Nessus)</div>
+            <div class="skill">Firewall (pfSense, Fortinet)</div>
+            <div class="skill">Automatisation (Python/Bash)</div>
+        </div>
+    </section>
+
+    <!-- PROJETS -->
+    <section id="projets" class="section">
+        <h2>Projets</h2>
+        <div class="projects">
+            <div class="project-card">
+                <h3>🔐 Infrastructure sécurisée</h3>
+                <p>Segmentation réseau, pare-feu, VPN site-to-site et monitoring.</p>
+            </div>
+
+            <div class="project-card">
+                <h3>🛡️ Audit de vulnérabilité</h3>
+                <p>Scans Nessus, analyse CVE, remédiations et reporting.</p>
+            </div>
+
+            <div class="project-card">
+                <h3>📡 Topologie Cisco avancée</h3>
+                <p>OSPF, VLAN, HSRP, EtherChannel, sécurisation L2/L3.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section glass">
+        <h2>Contact</h2>
+        <p>N'hésitez pas à me contacter :</p>
+        <ul>
+            <li>Email : <a href="mailto:gillesmengue7@gmail.com">tonemail@example.com</a></li>
+            <li>GitHub : <a href="https://github.com/ginius237/Gilles_portfolio.git">github.com/tonpseudo</a></li>
+        </ul>
+    </section>
+
+    <footer>
+        <p>© 2025 – Portfolio Réseaux & Sécurité</p>
+    </footer>
+
+    <!-- SCRIPT JS -->
+    <script>
+        /* === EFFET MATRIX === */
+        const canvas = document.getElementById("matrix");
+        const ctx = canvas.getContext("2d");
+
+        canvas.height = window.innerHeight;
+        canvas.width = window.innerWidth;
+
+        const chars = "01";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+
+        let drops = [];
+        for (let i = 0; i < columns; i++) drops[i] = 1;
+
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "#00eaff";
+            ctx.font = fontSize + "px monospace";
+
+            for (let i = 0; i < drops.length; i++) {
+                let text = chars.charAt(Math.floor(Math.random() * chars.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.95) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 35);
+
+        /* === SMOOTH SCROLLING === */
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener("click", function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute("href")).scrollIntoView({
+                    behavior: "smooth"
+                });
+            });
+        });
+    </script>
+</body>
+</html>
